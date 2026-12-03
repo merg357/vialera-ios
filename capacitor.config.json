@@ -1,0 +1,8 @@
+{
+  "appId": "com.mergifystudios.pepvault",
+  "appName": "Vialera",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

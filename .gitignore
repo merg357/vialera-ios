@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+ios/App/Pods/
+ios/App/build/
+DerivedData/
+*.xcarchive
+
+# QC harness (local only)
+qc/node_modules/

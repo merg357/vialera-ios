@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Vialera app icon source (text form; CI renders PNG sizes from this).
+       Identity mirrors the Android adaptive icon (res/drawable/ic_fg.xml on
+       @color/ic_bg #6D5DF6): white shield, vial cut-out in the ground violet,
+       liquid in light violet #9D8CFF. The Android foreground vector's own
+       safe-zone margins are preserved by mapping its 108-unit viewBox onto
+       the full canvas. iOS applies its own corner mask. -->
+  <rect x="0" y="0" width="1024" height="1024" fill="#6D5DF6"/>
+  <g transform="scale(9.4815)">
+    <path fill="#FFFFFF" d="M54,20 C64,25 72,27 82,28 L82,52 C82,70 69,82 54,90 C39,82 26,70 26,52 L26,28 C36,27 44,25 54,20 Z"/>
+    <path fill="#6D5DF6" d="M50,34 L58,34 L58,39 L61,42 L61,66 A7,7 0 0 1 54,73 A7,7 0 0 1 47,66 L47,42 L50,39 Z"/>
+    <path fill="#9D8CFF" d="M47,56 L61,56 L61,66 A7,7 0 0 1 54,73 A7,7 0 0 1 47,66 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+{
+  "name": "vialera-ios",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Vialera — iOS (Capacitor) port of com.mergifystudios.pepvault. StoreKit auto-renewable subscriptions (pro_monthly/pro_yearly) behind the core's __onBilling contract.",
+  "scripts": {
+    "sync": "npx cap sync ios",
+    "open": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.6.11",
+    "@capacitor/ios": "^7.6.11"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.6.11",
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}

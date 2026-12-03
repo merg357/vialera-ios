@@ -1,0 +1,10 @@
+{
+  "name": "vialera-ios-qc",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Local QC harness for the Vialera iOS web core + bridge shim. Not part of the app build.",
+  "type": "module",
+  "dependencies": {
+    "jsdom": "^25.0.1"
+  }
+}
