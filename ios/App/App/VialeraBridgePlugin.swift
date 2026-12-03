@@ -973,6 +973,7 @@ enum ZipArchive {
         src.append(deflated)
         let srcBytes = [UInt8](src)
         var dst = [UInt8](repeating: 0, count: expected)
+        let dstCount = dst.count
         let written: Int = srcBytes.withUnsafeBufferPointer { srcPtr in
             dst.withUnsafeMutableBufferPointer { dstPtr in
                 var stream = compression_stream(dst_ptr: &dummyDst, dst_size: 0, src_ptr: &dummySrc, src_size: 0, state: nil)
@@ -981,10 +982,10 @@ enum ZipArchive {
                 stream.src_ptr = srcPtr.baseAddress!
                 stream.src_size = srcBytes.count
                 stream.dst_ptr = dstPtr.baseAddress!
-                stream.dst_size = dst.count
+                stream.dst_size = dstCount
                 let status = compression_stream_process(&stream, 0)
                 guard status == COMPRESSION_STATUS_OK || status == COMPRESSION_STATUS_END else { return -1 }
-                return dst.count - stream.dst_size
+                return dstCount - stream.dst_size
             }
         }
         guard written == expected else { return nil }
