@@ -973,7 +973,7 @@ enum ZipArchive {
         var dst = [UInt8](repeating: 0, count: expected)
         let written: Int = srcBytes.withUnsafeBufferPointer { srcPtr in
             dst.withUnsafeMutableBufferPointer { dstPtr in
-                var stream = compression_stream()
+                var stream = compression_stream(dst_ptr: nil, dst_size: 0, src_ptr: nil, src_size: 0, state: nil)
                 guard compression_stream_init(&stream, COMPRESSION_STREAM_DECODE, COMPRESSION_ZLIB) == COMPRESSION_STATUS_OK else { return -1 }
                 defer { compression_stream_destroy(&stream) }
                 let status = compression_stream_process(&stream, dstPtr.baseAddress!, dst.count, srcPtr.baseAddress!, srcBytes.count, 0)
@@ -993,7 +993,7 @@ enum ZipArchive {
     }
 
     static func crc32(_ data: Data) -> UInt32 {
-        var table: [UInt32] = (0...255).map { n in
+        let table: [UInt32] = (0...255).map { n in
             var c = UInt32(n)
             for _ in 0..<8 { c = (c & 1) != 0 ? (0xEDB88320 ^ (c >> 1)) : (c >> 1) }
             return c
