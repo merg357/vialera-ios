@@ -118,7 +118,7 @@ jobs:
             <key>manageAppVersionAndBuildNumber</key><false/>
             <key>provisioningProfiles</key>
             <dict>
-              <key>com.mergifystudios.vialera</key><string>${PROFILE_NAME}</string>
+              <key>com.mergifystudios.pepvault</key><string>${PROFILE_NAME}</string>
             </dict>
           </dict>
           </plist>
