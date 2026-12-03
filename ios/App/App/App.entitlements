@@ -4,5 +4,14 @@
 <dict>
 	<key>com.apple.developer.healthkit</key>
 	<true/>
+	<!-- Mirrors the API-generated App Store profile, whose HealthKit capability
+	     grant includes health-records access; Xcode export validation requires
+	     the app's declared keys to match the profile's grant. The app never
+	     requests clinical record types — it reads only steps, body mass and
+	     sleep through the standard quantity/category types. -->
+	<key>com.apple.developer.healthkit.access</key>
+	<array>
+		<string>health-records</string>
+	</array>
 </dict>
 </plist>
