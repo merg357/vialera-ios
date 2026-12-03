@@ -978,7 +978,11 @@ enum ZipArchive {
                 var stream = compression_stream(dst_ptr: &dummyDst, dst_size: 0, src_ptr: &dummySrc, src_size: 0, state: nil)
                 guard compression_stream_init(&stream, COMPRESSION_STREAM_DECODE, COMPRESSION_ZLIB) == COMPRESSION_STATUS_OK else { return -1 }
                 defer { compression_stream_destroy(&stream) }
-                let status = compression_stream_process(&stream, dstPtr.baseAddress!, dst.count, srcPtr.baseAddress!, srcBytes.count, 0)
+                stream.src_ptr = srcPtr.baseAddress!
+                stream.src_size = srcBytes.count
+                stream.dst_ptr = dstPtr.baseAddress!
+                stream.dst_size = dst.count
+                let status = compression_stream_process(&stream, 0)
                 guard status == COMPRESSION_STATUS_OK || status == COMPRESSION_STATUS_END else { return -1 }
                 return dst.count - stream.dst_size
             }
