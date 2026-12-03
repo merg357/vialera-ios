@@ -967,13 +967,15 @@ enum ZipArchive {
         // output completeness is judged against the entry's known
         // uncompressed size from the ZIP directory.
         guard expected > 0 else { return Data() }
+        var dummyDst: UInt8 = 0 // placeholder addresses for the stream struct;
+        var dummySrc: UInt8 = 0 // the functional process call passes real ones
         var src = Data([0x78, 0x9C])
         src.append(deflated)
         let srcBytes = [UInt8](src)
         var dst = [UInt8](repeating: 0, count: expected)
         let written: Int = srcBytes.withUnsafeBufferPointer { srcPtr in
             dst.withUnsafeMutableBufferPointer { dstPtr in
-                var stream = compression_stream(dst_ptr: nil, dst_size: 0, src_ptr: nil, src_size: 0, state: nil)
+                var stream = compression_stream(dst_ptr: &dummyDst, dst_size: 0, src_ptr: &dummySrc, src_size: 0, state: nil)
                 guard compression_stream_init(&stream, COMPRESSION_STREAM_DECODE, COMPRESSION_ZLIB) == COMPRESSION_STATUS_OK else { return -1 }
                 defer { compression_stream_destroy(&stream) }
                 let status = compression_stream_process(&stream, dstPtr.baseAddress!, dst.count, srcPtr.baseAddress!, srcBytes.count, 0)
