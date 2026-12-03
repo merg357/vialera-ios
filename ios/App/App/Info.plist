@@ -53,6 +53,8 @@
 	<string>Vialera lets you pick progress photos and lab report files to store in the app. They stay on this device.</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>Vialera reads your steps, weight and sleep from HealthKit to show them beside your own logs. It never writes health data and nothing leaves this device.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Vialera uses HealthKit access only to read your steps, weight and sleep and show them beside your own logs. It never writes health data and nothing leaves this device.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 </dict>
